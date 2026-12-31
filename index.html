@@ -1,103 +1,93 @@
+from pathlib import Path
 
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="M.K. Creative Studio - Elegant digital invitations and creative designs.">
-<title>M.K. Creative Studio</title>
+<meta name="theme-color" content="#090909">
+<meta name="description" content="M.K. Creative Studio creates premium wedding invitations, digital cards and elegant event designs.">
+<title>M.K. Creative Studio | Creative Designs. Timeless Impressions.</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#17130f;color:#f7f2e9;font-family:Georgia,serif}
-header{padding:22px 7%;border-bottom:1px solid #80653d}
-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:23px;color:#d3b477;letter-spacing:3px}
-nav a{color:#eee;text-decoration:none;margin:8px;font:13px Arial}
-.hero{padding:120px 8%;min-height:580px;background:radial-gradient(circle at 80% 40%,#4b3820,#17130f 55%)}
-.hero small{color:#d3b477;letter-spacing:4px}
-h1{font-size:clamp(45px,8vw,85px);font-weight:normal;line-height:1.05}
-em{color:#d3b477}
-p{font:15px/1.9 Arial;color:#c2b9aa;max-width:600px}
-.btn{display:inline-block;margin-top:22px;padding:15px 24px;background:#d3b477;color:#17130f;text-decoration:none;font:12px Arial;letter-spacing:1px}
-section{padding:85px 8%}
-h2{font-size:42px;font-weight:normal}
-.services{background:#f7f2e9;color:#17130f}
-.services p{color:#71685c}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{padding:27px;border:1px solid #c7b99f;background:#fffdf8}
-.card h3{font-size:23px;font-weight:normal}
-.card p{font-size:13px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.monogram{border:1px solid #d3b477;padding:75px;text-align:center;color:#d3b477;font-size:75px;font-style:italic}
-.process{background:#211a12}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px}
-.steps b{color:#d3b477;font:12px Arial}
-.contact{text-align:center}
-footer{border-top:1px solid #80653d;padding:25px 8%;font:12px Arial;color:#b8afa1}
-@media(max-width:650px){.about{grid-template-columns:1fr}.hero{padding-top:90px}nav a{font-size:11px}}
+:root{--bg:#090909;--panel:#121212;--panel2:#171512;--gold:#d8b66a;--gold2:#f3dda0;--text:#f7f3e9;--muted:#aaa49a;--line:rgba(216,182,106,.22);--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(9,9,9,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px}.monogram{width:43px;height:43px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font:italic 23px var(--serif);letter-spacing:-4px;padding-right:4px}.brand strong{display:block;font:19px var(--serif);letter-spacing:.4px}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2.6px;text-transform:uppercase}.links{display:flex;gap:27px;align-items:center;color:#d0cbc0;font-size:13px}.links a:hover{color:var(--gold2)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);padding:11px 19px;color:#17130b;background:linear-gradient(135deg,var(--gold2),var(--gold));font-size:12px;font-weight:700;letter-spacing:.7px;transition:.25s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 12px}
+.hero{position:relative;overflow:hidden;min-height:650px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 78% 42%,rgba(146,107,39,.19),transparent 34%),radial-gradient(ellipse at 12% 80%,rgba(123,86,29,.10),transparent 35%),linear-gradient(115deg,#090909 25%,#12100c 100%)}
+.hero:after{content:"";position:absolute;width:470px;height:470px;border:1px solid rgba(216,182,106,.17);border-radius:50%;right:5%;top:12%;box-shadow:0 0 0 35px rgba(216,182,106,.025),0 0 0 75px rgba(216,182,106,.02)}
+.hero-inner{position:relative;z-index:1;max-width:700px;padding:90px 0}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:10px;font-weight:bold}.hero h1{font:clamp(48px,7vw,82px)/1.04 var(--serif);font-weight:400;margin:22px 0}.hero h1 em{color:var(--gold2);font-weight:400}.hero p{max-width:520px;color:#bcb6aa;font-size:16px;margin:0 0 30px}.actions{display:flex;gap:13px;flex-wrap:wrap}.btn.secondary{background:transparent;color:var(--gold2)}.hero-note{margin-top:58px;color:#80796e;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+section{padding:92px 0}.section-head{max-width:650px;margin-bottom:42px}.section-head.center{text-align:center;margin-left:auto;margin-right:auto}.kicker{color:var(--gold);font-size:10px;letter-spacing:2.8px;text-transform:uppercase}.section-head h2{font:clamp(34px,5vw,52px)/1.13 var(--serif);font-weight:400;margin:12px 0}.section-head p{color:var(--muted);margin:0}.services{background:#0e0e0e}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{min-height:230px;padding:27px;background:linear-gradient(145deg,#191713,#101010);border:1px solid var(--line);position:relative;overflow:hidden;transition:.3s}.service:hover{transform:translateY(-5px);border-color:rgba(243,221,160,.65)}.service .num{font:14px var(--serif);color:var(--gold)}.service h3{font:25px var(--serif);font-weight:400;margin:34px 0 8px}.service p{font-size:13px;color:var(--muted);margin:0}.service:after{content:"✦";position:absolute;right:22px;top:18px;color:rgba(216,182,106,.2);font-size:28px}
+.portfolio{background:radial-gradient(ellipse at 50% 100%,rgba(139,100,37,.08),transparent 45%)}.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.work{border:1px solid var(--line);background:#14120e;overflow:hidden}.art{height:265px;display:grid;place-items:center;text-align:center;padding:22px;position:relative;overflow:hidden}.art:before{content:"";position:absolute;inset:13px;border:1px solid rgba(255,255,255,.35)}.art .art-inner{position:relative;z-index:1}.art small{display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase}.art h3{font:34px/1.08 var(--serif);font-weight:400;margin:17px 0}.art span{font:italic 13px var(--serif)}.art.wedding{background:radial-gradient(circle at 50% 30%,#f6e8d4,#b68e6b 78%);color:#4b3025}.art.festive{background:radial-gradient(circle,#7b1e19,#260c0b);color:#f5d99a}.art.minimal{background:linear-gradient(145deg,#e8dfd0,#b5a58e);color:#29231d}.art.birthday{background:radial-gradient(circle at 30% 20%,#d6b7a0,#624c58);color:#fff1e7}.art.engagement{background:linear-gradient(145deg,#c9b4a1,#6d554b);color:#fff5e7}.art.branding{background:radial-gradient(circle,#33302a,#090909);color:var(--gold2)}.work-info{padding:16px 18px}.work-info strong{font:18px var(--serif);font-weight:400}.work-info span{float:right;color:var(--gold);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.about{background:#10100f}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.about-visual{min-height:390px;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle,rgba(216,182,106,.16),transparent 48%),linear-gradient(135deg,#1a1814,#090909);position:relative}.about-visual:before{content:"";position:absolute;inset:22px;border:1px solid var(--line)}.big-mk{font:italic clamp(90px,14vw,160px) var(--serif);letter-spacing:-22px;color:var(--gold2);padding-right:22px;text-shadow:0 12px 40px #000}.about-copy p{color:var(--muted)}.ticks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px;color:#ded8cb;font-size:12px}.ticks span:before{content:"✦";color:var(--gold);margin-right:9px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{border-top:1px solid var(--gold);padding:20px 8px 0}.step b{color:var(--gold);font:25px var(--serif)}.step h3{font:20px var(--serif);font-weight:400;margin:14px 0 5px}.step p{font-size:12px;color:var(--muted);margin:0}
+.contact{background:linear-gradient(130deg,#17140f,#0a0a0a);border-top:1px solid var(--line)}.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px}.contact-details p{color:var(--muted)}.contact-line{padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.contact-line small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;text-transform:uppercase}.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form label{font-size:10px;letter-spacing:1px;color:var(--gold);text-transform:uppercase}.form input,.form select,.form textarea{width:100%;margin-top:7px;padding:13px;background:#0c0c0c;border:1px solid #3a3325;color:var(--text);outline:none}.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--gold)}.form .full{grid-column:1/-1}.form textarea{min-height:115px;resize:vertical}.form button{cursor:pointer}
+footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:#817b70;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{color:var(--gold2);font:16px var(--serif)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+@media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#10100f;padding:22px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.grid,.portfolio-grid{grid-template-columns:1fr 1fr}.about-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.process-grid{grid-template-columns:1fr 1fr}.hero{min-height:590px}.hero:after{right:-240px;opacity:.7}}
+@media(max-width:520px){.wrap{width:min(100% - 30px,1160px)}section{padding:68px 0}.grid,.portfolio-grid{grid-template-columns:1fr}.service{min-height:190px}.service h3{margin-top:22px}.art{height:235px}.hero h1{font-size:49px}.hero-inner{padding:70px 0}.form{grid-template-columns:1fr}.form .full{grid-column:auto}.process-grid{gap:25px}.about-visual{min-height:280px}.foot{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<header>
-<nav>
-<div class="logo">M.K. CREATIVE STUDIO</div>
-<div>
-<a href="#home">HOME</a>
-<a href="#services">SERVICES</a>
-<a href="#about">ABOUT</a>
-<a href="#contact">CONTACT</a>
-</div>
-</nav>
-</header>
-
+<header><div class="wrap nav">
+<a class="brand" href="#home" aria-label="M.K. Creative Studio home"><span class="monogram">M.K.</span><span><strong>M.K. Creative Studio</strong><small>Design • Detail • Distinction</small></span></a>
+<nav class="links" id="navLinks"><a href="#home">Home</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="nav-cta" href="#contact">START A PROJECT ↗</a><button class="menu" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">MENU</button>
+</div></header>
 <main>
-<section class="hero" id="home">
-<small>DESIGN · DETAIL · ELEGANCE</small>
-<h1>Make every<br>moment <em>memorable.</em></h1>
-<p>Elegant digital invitations and creative designs for the celebrations that matter most. Personal, polished and made with care.</p>
-<a class="btn" href="#contact">CREATE YOUR INVITATION</a>
-</section>
-
-<section class="services" id="services">
-<h2>Our Creative Services</h2>
-<p>Beautiful designs for every special occasion.</p>
-<div class="cards">
-<div class="card"><h3>Wedding Invitations</h3><p>Elegant and personalised wedding invitation designs.</p></div>
-<div class="card"><h3>Engagement & Events</h3><p>Beautiful invitations for engagements and celebrations.</p></div>
-<div class="card"><h3>Birthday & Baby</h3><p>Creative designs for birthdays and baby showers.</p></div>
-<div class="card"><h3>Festive & Religious</h3><p>Special designs for festivals, poojas and ceremonies.</p></div>
-<div class="card"><h3>Custom Digital Cards</h3><p>Personalised cards made around your ideas.</p></div>
-<div class="card"><h3>Social Media Designs</h3><p>Premium posts and promotional creatives.</p></div>
-</div>
-</section>
-
-<section id="about" class="about">
-<div class="monogram">M.K</div>
-<div>
-<small style="color:#d3b477">ABOUT OUR STUDIO</small>
-<h2>Creativity in every detail.</h2>
-<p>M.K. Creative Studio brings together elegant layouts, thoughtful details and personal touches to create designs for your most meaningful moments.</p>
-</div>
-</section>
-
-<section class="process">
-<h2>How It Works</h2>
-<div class="steps">
-<div><b>STEP 01</b><h3>Share your details</h3><p>Tell us about your occasion and design preferences.</p></div>
-<div><b>STEP 02</b><h3>Shape the design</h3><p>We create a design around your chosen style.</p></div>
-<div><b>STEP 03</b><h3>Approve & share</h3><p>Review your design and get ready to share it.</p></div>
-</div>
-</section>
-
-<section class="contact" id="contact">
-<small style="color:#d3b477">LET'S CREATE TOGETHER</small>
-<h2>Have an occasion coming up?</h2>
-<p style="margin:auto">Contact us to discuss your invitation or creative design.</p>
-<a class="btn" href="mailto:Shreemahakalcomplianceservices@gmail.com">EMAIL OUR STUDIO</a>
-<p style="margin:25px auto">Shreemahakalcomplianceservices@gmail.com</p>
-</section>
+<section class="hero" id="home"><div class="wrap"><div class="hero-inner reveal">
+<div class="eyebrow">A premium creative design studio</div>
+<h1>Make every<br><em>moment</em> memorable.</h1>
+<p>Thoughtfully crafted invitations and visual designs for life’s most meaningful celebrations. Elegant details, personal touches, lasting impressions.</p>
+<div class="actions"><a class="btn" href="#portfolio">EXPLORE OUR WORK ↗</a><a class="btn secondary" href="#contact">LET’S CREATE TOGETHER</a></div>
+<div class="hero-note">Wedding • Celebrations • Custom Creative Design</div>
+</div></div></section>
+<section class="services" id="services"><div class="wrap"><div class="section-head reveal"><div class="kicker">What we create</div><h2>Designs made to feel special.</h2><p>From the first invitation to the finishing details, we bring your ideas to life with a refined visual style.</p></div>
+<div class="grid">
+<article class="service reveal"><span class="num">01 / INVITATIONS</span><h3>Wedding Invitations</h3><p>Elegant wedding cards, save-the-dates and complete invitation suites.</p></article>
+<article class="service reveal"><span class="num">02 / CELEBRATIONS</span><h3>Event & Occasion Cards</h3><p>Engagements, birthdays, anniversaries, baby showers and more.</p></article>
+<article class="service reveal"><span class="num">03 / DIGITAL</span><h3>Digital Invitations</h3><p>Beautiful share-ready designs for WhatsApp, Instagram and online events.</p></article>
+<article class="service reveal"><span class="num">04 / CULTURE</span><h3>Festive & Religious</h3><p>Thoughtful designs for festivals, ceremonies and family occasions.</p></article>
+<article class="service reveal"><span class="num">05 / CUSTOM</span><h3>Personalised Designs</h3><p>Custom themes, typography, colours and layouts made around your brief.</p></article>
+<article class="service reveal"><span class="num">06 / BRANDING</span><h3>Social Media Creatives</h3><p>Polished posts, stories and promotional graphics for your brand.</p></article>
+</div></div></section>
+<section class="portfolio" id="portfolio"><div class="wrap"><div class="section-head center reveal"><div class="kicker">Selected design directions</div><h2>A little inspiration.</h2><p>Explore a few visual styles we can tailor to your occasion. These are concept previews, not client projects.</p></div>
+<div class="portfolio-grid">
+<article class="work reveal"><div class="art wedding"><div class="art-inner"><small>With joyful hearts</small><h3>The Wedding<br>Celebration</h3><span>Save the date</span></div></div><div class="work-info"><strong>Classic Wedding</strong><span>Ivory • Gold</span></div></article>
+<article class="work reveal"><div class="art festive"><div class="art-inner"><small>A celebration of light</small><h3>Shubh<br>Deepavali</h3><span>Warm wishes</span></div></div><div class="work-info"><strong>Festive Greetings</strong><span>Ruby • Gold</span></div></article>
+<article class="work reveal"><div class="art minimal"><div class="art-inner"><small>You are invited</small><h3>Celebrate<br>the Moment</h3><span>An elegant gathering</span></div></div><div class="work-info"><strong>Minimal Invitation</strong><span>Sand • Neutral</span></div></article>
+<article class="work reveal"><div class="art birthday"><div class="art-inner"><small>A day to remember</small><h3>Birthday<br>Soirée</h3><span>Join the celebration</span></div></div><div class="work-info"><strong>Birthday Celebration</strong><span>Blush • Mauve</span></div></article>
+<article class="work reveal"><div class="art engagement"><div class="art-inner"><small>Two hearts, one promise</small><h3>The<br>Engagement</h3><span>With love</span></div></div><div class="work-info"><strong>Engagement Card</strong><span>Champagne • Rose</span></div></article>
+<article class="work reveal"><div class="art branding"><div class="art-inner"><small>Identity with intention</small><h3>M.K.<br>Creative Studio</h3><span>Design • Detail • Distinction</span></div></div><div class="work-info"><strong>Brand & Social</strong><span>Black • Gold</span></div></article>
+</div></div></section>
+<section class="about" id="about"><div class="wrap about-grid"><div class="about-visual reveal"><div class="big-mk">M.K.</div></div><div class="about-copy reveal"><div class="kicker">The studio</div><div class="section-head"><h2>Creative work, with meaning behind every detail.</h2><p>M.K. Creative Studio is a design studio focused on making personal occasions and brand moments feel considered, beautiful and memorable.</p><p>We believe great design is more than decoration. It should tell your story, reflect your style and make people feel welcome.</p></div><div class="ticks"><span>Personalised concepts</span><span>Detail-led design</span><span>Digital-first formats</span><span>India & worldwide enquiries</span></div></div></div></section>
+<section id="process"><div class="wrap"><div class="section-head center reveal"><div class="kicker">Simple from start to finish</div><h2>How we bring it together.</h2></div><div class="process-grid">
+<div class="step reveal"><b>01</b><h3>Share your idea</h3><p>Tell us about your occasion, style and the details to include.</p></div>
+<div class="step reveal"><b>02</b><h3>Design direction</h3><p>We shape a visual direction around your brief and preferences.</p></div>
+<div class="step reveal"><b>03</b><h3>Refine the details</h3><p>Review the design and request reasonable refinements.</p></div>
+<div class="step reveal"><b>04</b><h3>Receive your design</h3><p>Get your approved digital design in the agreed format.</p></div>
+</div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div class="contact-details reveal"><div class="kicker">Let’s make something memorable</div><div class="section-head"><h2>Have an idea in mind?</h2><p>Share a few details and tell us what you’re planning. We’ll get back to you by email.</p></div><div class="contact-line"><small>Email</small><a href="mailto:Shreemahakalcomplianceservices@gmail.com">Shreemahakalcomplianceservices@gmail.com</a></div><div class="contact-line"><small>Studio</small>India · Available for international enquiries</div></div>
+<form class="form reveal" id="enquiryForm">
+<label>Your name<input name="name" autocomplete="name" required placeholder="Enter your name"></label>
+<label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label>What do you need?<select name="service" required><option value="">Select a service</option><option>Wedding invitation</option><option>Engagement / event card</option><option>Birthday / occasion card</option><option>Festive / religious design</option><option>Social media creative</option><option>Custom design</option></select></label>
+<label>Occasion date (optional)<input name="date" type="date"></label>
+<label class="full">Tell us about your idea<textarea name="message" required placeholder="Your occasion, preferred style, language and any details…"></textarea></label>
+<div class="full"><button class="btn" type="submit">SEND ENQUIRY ↗</button></div>
+</form></div></section>
 </main>
-
-<footer>© 2026 M.K. Creative Studio. All rights reserved.</footer>
-</body>
-</html>
+<footer><div class="wrap foot"><div><strong>M.K. Creative Studio</strong><div>Creative Designs. Timeless Impressions.</div></div><div>© <span id="year"></span> M.K. Creative Studio. All rights reserved.</div><a href="#home">BACK TO TOP ↑</a></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('enquiryForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent('Website enquiry — '+f.get('service'));const body=encodeURIComponent('Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\nService: '+f.get('service')+'\nOccasion date: '+(f.get('date')||'Not specified')+'\n\nProject details:\n'+f.get('message'));window.location.href='mailto:Shreemahakalcomplianceservices@gmail.com?subject='+subject+'&body='+body;});
+</script>
+</body></html>'''
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size:,} bytes)")
